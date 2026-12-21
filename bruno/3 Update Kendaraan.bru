@@ -1,0 +1,27 @@
+meta {
+  name: 3 Update Kendaraan
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{base_url}}/kendaraan/{{kendaraan_id}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id_kategori": 1,
+    "nomor_polisi": "B 1234 XYZ",
+    "merek": "Toyota",
+    "model": "Avanza",
+    "tahun": 2022,
+    "warna": "Putih",
+    "status_kendaraan": "disewa"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
